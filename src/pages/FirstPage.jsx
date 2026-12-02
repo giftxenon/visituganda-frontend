@@ -553,6 +553,29 @@ const VisitUganda = () => { // -------------------------------------------------
       </Box>
     </Grid>
 
+        {/* Edith Nankabirwa */}
+    <Grid item xs={12} sm={4}>
+      <Box sx={{ borderRadius: '12px', p: 3, backgroundColor: 'white' }}>
+        <img
+          src="./imagesFolderO/firstpagePics/EdithBA.jpeg"
+          alt="Edith Nankabirwa"
+          style={{ width: '160px', height: '160px', borderRadius: '50%' }}
+        />
+        <Typography variant="h6" sx={{ mt: 2 }}>
+        Edith Nankabirwa
+        </Typography>
+        <Typography variant="subtitle2" color="text.secondary">
+          Business Analyst
+        </Typography>
+        <Typography variant="body2" sx={{ mt: 2 }}>
+        A business analyst  identifies business needs and problems, 
+        analyzes processes.
+
+Ensures that the implemented solutions meet the organization’s goals.
+        </Typography>
+      </Box>
+    </Grid>
+
     {/* Arthur Musemeza */}
     <Grid item xs={12} sm={4}>
       <Box sx={{ borderRadius: '12px', p: 3, backgroundColor: 'white' }}>
@@ -566,6 +589,27 @@ const VisitUganda = () => { // -------------------------------------------------
         </Typography>
         <Typography variant="subtitle2" color="text.secondary">
           Project Manager
+        </Typography>
+        <Typography variant="body2" sx={{ mt: 2 }}>
+          Oversees planning, coordination, and execution to ensure Visit The Pearl
+          grows sustainably while meeting user needs, timelines, and quality standards.
+        </Typography>
+      </Box>
+    </Grid>
+
+        {/* Nanyanzi Catherine */}
+    <Grid item xs={12} sm={4}>
+      <Box sx={{ borderRadius: '12px', p: 3, backgroundColor: 'white' }}>
+        <img
+          src="/imagesFolderO/firstpagePics/CathyM.jpeg"
+          alt="Catherine Nanyanzi"
+          style={{ width: '160px', height: '160px', borderRadius: '50%' }}
+        />
+        <Typography variant="h6" sx={{ mt: 2 }}>
+         Nanyanzi Catherine
+        </Typography>
+        <Typography variant="subtitle2" color="text.secondary">
+        Marketeer
         </Typography>
         <Typography variant="body2" sx={{ mt: 2 }}>
           Oversees planning, coordination, and execution to ensure Visit The Pearl

@@ -113,7 +113,7 @@ function DashBoard() {
           text="Travel Partner"
           active={getActive('/services/travel-partner')}
           onClick={() => {
-            navigate('/customer/dashboard/services/travel-partner');
+            navigate('/customer/dashboard/services/travel-partners');
             if (isMobile) setMobileOpen(false);
           }}
         />

@@ -1,4 +1,4 @@
-// src/pages/business/BusinessDetails.jsx
+// src/components/layout/dashboard/businessSection/BusinessDetails.jsx
 import React, { useState, useEffect } from "react";
 import {
   Box,
@@ -11,8 +11,10 @@ import {
   Alert,
 } from "@mui/material";
 import { UploadFile } from "@mui/icons-material";
-import { useTheme, useMediaQuery } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+
+// From businessSection/ up to src/ is 4 levels. Adjust if your folder differs.
+import { normalizeVertical } from "../../../../config/verticalForms";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -20,26 +22,25 @@ const categories = [
   { label: "Car Rental", value: "CAR_RENTAL" },
   { label: "Tourist Attraction", value: "TOURIST_ATTRACTION" },
   { label: "Airport", value: "AIRPORT" },
-  { label: "Accommodation", value: "ACCOMODATION" },
+  { label: "Accommodation", value: "ACCOMODATION" }, // spelling matches the backend enum
   { label: "Travel Partner", value: "TRAVEL_PARTNER" },
 ];
 
+const emptyForm = {
+  companyName: "",
+  category: "",
+  location: "",
+  phone: "",
+  email: "",
+  operatingHours: "",
+  description: "",
+  logo: null,
+};
+
 function BusinessDetails() {
-  const theme = useTheme();
-  const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
   const navigate = useNavigate();
 
-  const [formData, setFormData] = useState({
-    companyName: "",
-    category: "",
-    location: "",
-    phone: "",
-    email: "",
-    operatingHours: "",
-    description: "",
-    logo: null,
-  });
-
+  const [formData, setFormData] = useState(emptyForm);
   const [successOpen, setSuccessOpen] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [loading, setLoading] = useState(false);
@@ -93,20 +94,14 @@ function BusinessDetails() {
         throw new Error(text || "Business registration failed");
       }
 
+      // Read the category BEFORE the form is reset below
+      const vertical = normalizeVertical(formData.category);
+
       setSuccessOpen(true);
-      setFormData({
-        companyName: "",
-        category: "",
-        location: "",
-        phone: "",
-        email: "",
-        operatingHours: "",
-        description: "",
-        logo: null,
-      });
+      setFormData(emptyForm);
 
-      setTimeout(() => navigate("/business/dashboard/viewprofile"), 1500);
-
+      // Go to ProviderPostItem for this business's category
+      setTimeout(() => navigate(`/business/dashboard/services/${vertical}/post`), 1500);
     } catch (err) {
       console.error(err);
       setErrorMsg(err.message);
@@ -207,6 +202,11 @@ function BusinessDetails() {
                 onChange={handleChange}
               />
             </Button>
+            {formData.logo && (
+              <Typography variant="body2" component="span" sx={{ ml: 2 }}>
+                {formData.logo.name}
+              </Typography>
+            )}
           </Grid>
 
           <Grid item xs={12}>
@@ -224,7 +224,7 @@ function BusinessDetails() {
         anchorOrigin={{ vertical: "top", horizontal: "center" }}
       >
         <Alert severity="success" variant="filled" onClose={() => setSuccessOpen(false)}>
-          Business registered successfully! Redirecting…
+          Business saved. Taking you to add your first item…
         </Alert>
       </Snackbar>
 
